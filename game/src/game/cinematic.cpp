@@ -117,7 +117,7 @@ void Cinematic::signal_action(const Event& event) {
         }
 
 repeat:
-        const auto once_id = m_once_prefix + std::to_string(m_interpreter.PC);
+        const auto once_id = m_once_prefix + std::to_string(m_interpreter.ctx.PC);
         shmy::data::Flags::Allow() = !shmy::data::Flags::check_once(once_id);
         const auto upcall = jig_vm_exec(&m_interpreter, vhook, nullptr);
         shmy::data::Flags::set_once(once_id);

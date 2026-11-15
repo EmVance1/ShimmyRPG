@@ -2,12 +2,14 @@
 name = "editor"
 version = "0.1.0"
 lang = "C++20"
-pch = "pch.h"
+
+[[package.precompile]]
+header = "pch.h"
 
 [dependencies]
-SFML    = { path="../../_Libs/SFML-3" }
-ImGUI   = { path="../../_Libs/imgui-sfml" }
-SFUtil  = { path="../../sfutil" }
-NavMesh = { path="../../navmesh" }
+SFML    = { src="../../_Libs/SFML-3" }
+ImGUI   = { src="../../_Libs/imgui-sfml" }
+SFUtil  = { src="../../sfutil" }
+NavMesh = { src="../../navmesh" }
 nlohmannjson = { headers="../libs/nlohmannjson/include" }
 

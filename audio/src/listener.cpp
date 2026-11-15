@@ -1,5 +1,5 @@
 #include "audio/listener.h"
-#include <miniaudio/miniaudio.h>
+#include <miniaudio.h>
 
 
 namespace shmy { namespace audio {

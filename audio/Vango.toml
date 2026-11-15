@@ -2,13 +2,18 @@
 name = "shmaudio"
 version = "0.1.0"
 lang = "C++17"
-kind = "staticlib"
+type = "staticlib"
 
-warn-level = "high"
+warn-level = "basic"
 iso-compliant = true
+
+[profile.release]
+opt-linktime = false
 
 [dependencies]
 miniaudio = { headers="../libs/miniaudio" }
-libogg    = { path="../../_Libs/libogg" }
-libvorbis = { path="../../_Libs/vorbis" }
+libvorbis = { vcpkg="libvorbis", targets=[ "vorbisfile", "vorbis" ] }
+
+[dependencies.system]
+linux   = [ "GL" ]
 

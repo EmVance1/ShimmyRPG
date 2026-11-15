@@ -43,6 +43,6 @@ namespace std { namespace fs = filesystem; }
 #include <rapidjson/filereadstream.h>
 #include <rapidjson/document.h>
 
-#include <utf8.h>
+#include <utf8cpp/utf8.h>
 
 #include <thread_pool/thread_pool.h>

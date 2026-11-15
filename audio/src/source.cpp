@@ -1,6 +1,6 @@
 #include "audio/source.h"
-#include <miniaudio/miniaudio.h>
-#include <miniaudio/extras/decoders/libvorbis/miniaudio_libvorbis.c>
+#include <miniaudio.h>
+#include <extras/decoders/libvorbis/miniaudio_libvorbis.c>
 #include "impl.h"
 #ifdef VANGO_DEBUG
 #include <iostream>

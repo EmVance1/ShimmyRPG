@@ -1,6 +1,6 @@
 #define MINIAUDIO_IMPLEMENTATION
-#include <miniaudio/miniaudio.h>
-// #include <miniaudio/extras/decoders/libvorbis/miniaudio_libvorbis.c>
+#include <miniaudio.h>
+// #include <extras/decoders/libvorbis/miniaudio_libvorbis.c>
 
 
 namespace shmy { namespace audio {

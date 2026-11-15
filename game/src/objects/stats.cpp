@@ -15,7 +15,7 @@
 
 uint32_t EntityStats::max_hp() const {
     // ca 10 + 20 + 30 + 10..100
-    return scores.strength * 1u + scores.constitution * 2u + scores.stamina * 3u + level * 10u;
+    return (uint32_t)scores.strength * 1u + (uint32_t)scores.constitution * 2u + (uint32_t)scores.stamina * 3u + level * 10u;
 }
 
 float EntityStats::max_movement() const {

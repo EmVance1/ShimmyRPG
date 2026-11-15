@@ -48,13 +48,15 @@ Bundler::Bundle Bundler::Bundle::load(const BundleDef& def) {
         result.atlases[name].setSmooth(v.smooth);
         if (v.outline) {
             std::ignore = result.atlases[name + ".outline"].loadFromImage(
-                (img.getSize().x < 200) ? shmy::filter::outline(img, OUTLINE_WIDTH) : shmy::filter::outline_threaded(img, OUTLINE_WIDTH), v.dims
+                // (img.getSize().x < 200) ? shmy::filter::outline(img, OUTLINE_WIDTH) : shmy::filter::outline_threaded(img, OUTLINE_WIDTH), v.dims
+                (img.getSize().x < 200) ? shmy::filter::outline(img, OUTLINE_WIDTH) : shmy::filter::outline(img, OUTLINE_WIDTH), v.dims
             );
             result.atlases[name + ".outline"].setSmooth(v.smooth);
         }
         if (v.click) {
             result.alphamaps[name].loadFromImage(
-                (img.getSize().x < 200) ? shmy::filter::clickmap(img, OUTLINE_WIDTH) : shmy::filter::clickmap_threaded(img, OUTLINE_WIDTH)
+                // (img.getSize().x < 200) ? shmy::filter::clickmap(img, OUTLINE_WIDTH) : shmy::filter::clickmap_threaded(img, OUTLINE_WIDTH)
+                (img.getSize().x < 200) ? shmy::filter::clickmap(img, OUTLINE_WIDTH) : shmy::filter::clickmap(img, OUTLINE_WIDTH)
             );
         }
     }

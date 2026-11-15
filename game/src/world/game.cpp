@@ -16,8 +16,8 @@ Game::Game(sf::RenderWindow* _window, Viewport& viewport)
     auto _ = ImGui::SFML::Init(*_window);
     ImGui::GetIO().Fonts->Clear();
     ImGui::GetIO().Fonts->AddFontFromFileTTF("res/CascadiaCode.ttf", 18.f);
+    ImGui::GetIO().Fonts->Build();
     ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-    _ = ImGui::SFML::UpdateFontTexture();
 #endif
 }
 

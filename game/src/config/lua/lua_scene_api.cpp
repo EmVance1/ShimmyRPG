@@ -219,8 +219,8 @@ static int l_yield_dialogue(lua_State* L) {
 }
 #else
 static int l_yield_dialogue(lua_State* L) {
-    const auto dia = lua_tostring(L, 1);
-    get_game(L)->cinematic_mode.signal_action(shmy::sim::Cinematic::BeginSpeech{ dia, "" });
+    const auto modpath = lua_tostring(L, 1);
+    get_game(L)->cinematic_mode.signal_action(shmy::sim::Cinematic::BeginSpeech{ modpath });
 
     lua_pushnumber(L, 0.0);
     return lua_yield(L, 1);
@@ -234,9 +234,9 @@ static int l_set_overlay(lua_State* L) {
     return 0;
 }
 
-static int l_goto_scene(lua_State* L) {
-    const auto idx = (int)lua_tointeger(L, 1);
-    const auto spawnpos = lua_tovec2f(L, 2);
+static int l_goto_scene(lua_State* /* L */) {
+    // const auto idx = (int)lua_tointeger(L, 1);
+    // const auto spawnpos = lua_tovec2f(L, 2);
     // get_scene(L)->game->queue_scene_swap(idx, UINT32_MAX, spawnpos);
     return 0;
 }

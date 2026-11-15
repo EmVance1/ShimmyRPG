@@ -3,14 +3,14 @@
 
 
 struct AbilityScores {
-    int strength     = 10;
-    int agility      = 10;
-    int stamina      = 10;
-    int constitution = 10;
-    int knowledge    = 10;
-    int insight      = 10;
-    int charisma     = 10;
-    int presence     = 10;
+    uint32_t strength     = 10;
+    uint32_t agility      = 10;
+    uint32_t stamina      = 10;
+    uint32_t constitution = 10;
+    uint32_t knowledge    = 10;
+    uint32_t insight      = 10;
+    uint32_t charisma     = 10;
+    uint32_t presence     = 10;
 };
 
 struct EntityStats {

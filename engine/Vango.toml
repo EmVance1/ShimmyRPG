@@ -1,25 +1,29 @@
 [package]
 name = "ShimmyEn"
 version = "0.1.0"
-kind = "staticlib"
 lang = "C++20"
-pch = "pch.h"
-
+type = "staticlib"
 warn-level = "high"
 iso-compliant = true
+
+[[package.precompile]]
+header = "pch.h"
 
 [profile.debug]
 defines = [ "SHMY_DEBUG" ]
 
 [profile.release]
-# defines = [ "SHMY_DEBUG" ]
+opt-linktime = false
 
 [dependencies]
-# audio  = { path="../audio" }
-SFML   = { path="../../_Libs/SFML-3" }
-LuaJIT = { path="../../_Libs/luajit" }
-SFUtil = { path="../../sfutil" }
+SFUtil = { src="../../sfutil" }
+SFML   = { vcpkg="sfml", targets=[ "sfml-graphics", "sfml-window", "sfml-system" ] }
+luajit = { vcpkg="luajit", targets=[ "luajit" ] }
+rapidjson   = { vcpkg="rapidjson" }
+utfcpp      = { vcpkg="utfcpp" }
 thread_pool = { headers="../libs/thread_pool/include" }
-rapidjson   = { headers="../libs/rapidjson/include" }
-utfcpp      = { headers="../libs/utfcpp/source" }
+
+[dependencies.system]
+linux   = [ "GL" ]
+windows = [ "freetype", "opengl32", "gdi32", "winmm" ]
 

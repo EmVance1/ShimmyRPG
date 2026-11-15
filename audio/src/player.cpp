@@ -1,5 +1,5 @@
 #include "audio/player.h"
-#include <miniaudio/miniaudio.h>
+#include <miniaudio.h>
 #include <iostream>
 #include "impl.h"
 
