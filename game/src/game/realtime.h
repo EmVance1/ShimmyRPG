@@ -22,7 +22,7 @@ struct UsePortalAction { uint32_t entity; const Portal* target; };
 using Event = std::variant<ShowCtxMenu, HideCtxMenu, SetPathAction, MoveToAction, SpeakAction, ExamineAction, UsePortalAction>;
 
 
-class Simulation {
+class Realtime {
 private:
     Game* p_game = nullptr;
     std::shared_ptr<gui::Panel> root;

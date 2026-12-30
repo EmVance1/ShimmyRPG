@@ -60,7 +60,7 @@ void Game::set_mode(Mode mode, bool cinema_manual, bool cinema_wide) {
     if (mode == gamemode) return;
     render_ctx.cinematic_wide = false;
     gamemode = mode;
-    if (mode == Mode::Simulation) {
+    if (mode == Mode::Realtime) {
         player().get_tracker().stop();
         player().get_tracker().start();
         // std::cout << player().get_tracker().get_active_path_length() << "\n";
@@ -148,9 +148,7 @@ void Game::exec_scene_swap() {
     scene.init_gui(gui);
     m_portal_queue = nullptr;
 
-#ifdef VANGO_DEBUG
     m_debugger.init(&scene);
-#endif
     scene.set_sleeping(false);
     shmy::core::Time::start();
 }
@@ -184,27 +182,29 @@ void Game::handle_events() {
         if (gui.handle_event(mapped)) continue;
         active_scene().handle_input(mapped);
         switch (gamemode) {
-        case Mode::Simulation:
+        case Mode::Realtime:
             normal_mode.handle_input(mapped);
             break;
         case Mode::Cinematic:
             cinematic_mode.handle_input(mapped);
             break;
+        case Mode::TurnBased:
+            break;
         }
 
-#ifdef SHMY_DEBUG
         m_debugger.handle_input(mapped);
-#endif
     }
 
     while (auto event = m_eventqueue.poll_event()) {
         active_scene().handle_event(*event.value());
         switch (gamemode) {
-        case Mode::Simulation:
+        case Mode::Realtime:
             normal_mode.handle_event(*event.value());
             break;
         case Mode::Cinematic:
             cinematic_mode.handle_event(*event.value());
+            break;
+        case Mode::TurnBased:
             break;
         }
     }
@@ -216,28 +216,26 @@ void Game::update() {
         m_scenes[i].update();
     }
     switch (gamemode) {
-    case Mode::Simulation:
+    case Mode::Realtime:
         normal_mode.update();
         break;
     case Mode::Cinematic:
         cinematic_mode.update();
         break;
+        case Mode::TurnBased:
+            break;
     }
 
-#ifdef SHMY_DEBUG
     m_debugger.update();
-#endif
 }
 
 void Game::render(sf::RenderWindow& window, sf::RenderTexture* src, sf::RenderTexture* dst) {
-
-#ifdef VANGO_DEBUG
+#if SHMY_DEBUG
     src->clear(sf::Color(80, 70, 80));
-    active_scene().render(*src, &m_debugger);
 #else
-    src->clear(sf::Color(10, 10, 10));
-    active_scene().render(*src, nullptr);
+    src->clear();
 #endif
+    active_scene().render(*src, &m_debugger);
     src->display();
 
     auto quad = sf::Sprite(src->getTexture());

@@ -9,6 +9,8 @@ struct Scene;
 
 class Debugger {
 private:
+    inline static constexpr bool DEBUG_ENABLED = SHMY_DEBUG;
+
     std::unordered_map<std::string, sf::CircleShape> m_colliders;
     std::unordered_map<std::string, sf::VertexArray> m_boundaries;
     std::unordered_map<std::string, sf::RectangleShape> m_outlines;
@@ -32,14 +34,19 @@ private:
 private:
     void handle_command();
 
+    void impl_init(Scene* scene);
+    void impl_handle_input(const sf::Event& event);
+    void impl_update();
+    void impl_render_map(sf::RenderTarget& target) const;
+    void impl_render(sf::RenderTarget& target) const;
+
 public:
     Debugger() = default;
 
-    void init(Scene* scene);
-
-    void handle_input(const sf::Event& event);
-    void update();
-    void render_map(sf::RenderTarget& target) const;
-    void render(sf::RenderTarget& target) const;
+    void init(Scene* scene) { if constexpr (DEBUG_ENABLED) impl_init(scene); }
+    void handle_input(const sf::Event& event) { if constexpr (DEBUG_ENABLED) impl_handle_input(event); }
+    void update() { if constexpr (DEBUG_ENABLED) impl_update(); }
+    void render_map(sf::RenderTarget& target) const { if constexpr (DEBUG_ENABLED) impl_render_map(target); }
+    void render(sf::RenderTarget& target) const { if constexpr (DEBUG_ENABLED) impl_render(target); }
 };
 

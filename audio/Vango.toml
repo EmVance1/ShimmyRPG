@@ -14,6 +14,6 @@ opt-linktime = false
 miniaudio = { headers="../libs/miniaudio" }
 libvorbis = { vcpkg="libvorbis", targets=[ "vorbisfile", "vorbis" ] }
 
-[dependencies.system]
-linux   = [ "GL" ]
+# [dependencies.system]
+# linux   = [ "GL" ]
 

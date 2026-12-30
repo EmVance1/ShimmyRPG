@@ -4,14 +4,13 @@
 #include <unordered_map>
 #include <string>
 #include "util/alloc.h"
-#include "game/simulate.h"
+#include "game/realtime.h"
 #include "game/cinematic.h"
+#include "game/turn_based.h"
 #include "game/event.h"
 #include "objects/entity.h"
 #include "scene.h"
-#ifdef SHMY_DEBUG
 #include "debugger.h"
-#endif
 
 
 struct Viewport {
@@ -53,20 +52,20 @@ private:
     shmy::EventQueue m_eventqueue;
     Viewport* p_viewport;
 
-#ifdef SHMY_DEBUG
     Debugger m_debugger;
-#endif
 
 public:
     enum class Mode {
-        Simulation = 0,
+        Realtime  = 0,
         Cinematic = 1,
+        TurnBased = 2,
     };
     RenderContext render_ctx;
 
-    shmy::sim::Simulation normal_mode;
+    shmy::sim::Realtime  normal_mode;
     shmy::sim::Cinematic cinematic_mode;
-    Mode gamemode = Mode::Simulation;
+    shmy::sim::TurnBased turn_based_mode;
+    Mode gamemode = Mode::Realtime;
 
     gui::Panel gui;
     gui::Style style;

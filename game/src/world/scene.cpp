@@ -145,9 +145,7 @@ void Scene::render(sf::RenderTarget& target, const Debugger* debugger) {
     target.setView(camera);
     target.draw(background);
 
-#ifdef SHMY_DEBUG
     debugger->render_map(target);
-#endif
 
     if (game->player().get_tracker().is_moving()) {
         target.draw(motionguide_square, world_to_screen);
@@ -163,8 +161,6 @@ void Scene::render(sf::RenderTarget& target, const Debugger* debugger) {
         }
     }
 
-#ifdef SHMY_DEBUG
     debugger->render(target);
-#endif
 }
 

@@ -87,7 +87,7 @@ void Game::reload(const std::fs::path& _module, int start_area) {
     m_scenes.reserve(scene_count);
     for (auto& [name, idx] : m_scene_map) {
         Scene* ptr;
-#ifdef SHMY_DEBUG
+#if SHMY_DEBUG
         try {
             ptr = &m_scenes.emplace_back(loader, m_region, name);
         } catch (const std::exception& e) {
@@ -133,9 +133,7 @@ void Game::reload(const std::fs::path& _module, int start_area) {
         }
     }
 
-#ifdef SHMY_DEBUG
     m_debugger.init(&m_scenes[m_active_scene]);
-#endif
 }
 
 

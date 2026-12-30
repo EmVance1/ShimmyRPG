@@ -11,7 +11,7 @@
 #define SCREEN_MODE_WINDOWED   sf::Style::Close|sf::Style::Titlebar, sf::State::Windowed
 #define SCREEN_MODE_BORDERLESS sf::Style::None, sf::State::Windowed
 #define SCREEN_MODE_FULLSCREEN sf::State::Fullscreen
-#ifdef SHMY_DEBUG
+#if SHMY_DEBUG
     #define SCREEN_MODE SCREEN_MODE_WINDOWED
     // #define SCREEN_MODE SCREEN_MODE_BORDERLESS
 #else

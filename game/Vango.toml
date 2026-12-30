@@ -2,6 +2,7 @@
 name = "Shimmy"
 version = "0.1.0"
 lang = "C++20"
+type = "executable"
 warn-level = "high"
 iso-compliant = true
 
@@ -9,18 +10,19 @@ iso-compliant = true
 header = "pch.h"
 
 [profile.debug]
+defines = [ "SHMY_DEBUG=1" ]
 # sanitize.address = true
-defines = [ "SHMY_DEBUG" ]
 
 [profile.release]
+defines = [ "SHMY_DEBUG=0" ]
 opt-linktime = false
 
 [dependencies]
 engine  = { src="../engine" }
 audio   = { src="../audio" }
+Jig     = { src="../jig" }
 SFUtil  = { src="../../sfutil" }
 NavMesh = { src="../../navmesh" }
-Jig     = { src="../../../c/jig/" }
 
 ImGui-SFML = { vcpkg="imgui-sfml", targets=[ "ImGui-SFML" ], pkg-config=false }
 ImGUI      = { vcpkg="imgui",      targets=[ "imguid" ], features=[ "docking-experimental" ], pkg-config=false }
@@ -28,11 +30,11 @@ SFML       = { vcpkg="sfml",       targets=[ "sfml-graphics", "sfml-window", "sf
 
 libvorbis  = { vcpkg="libvorbis", targets=[ "vorbisfile", "vorbisenc" ] }
 
-luajit = { vcpkg="luajit", targets=[ "luajit" ] }
+luajit = { vcpkg="luajit" }
 
 thread_pool = { headers="../libs/thread_pool/include" }
-rapidjson   = { vcpkg="rapidjson" }
-utfcpp      = { vcpkg="utfcpp" }
+rapidjson   = { headers="../libs/rapidjson/include" }
+utf8cpp     = { headers="../libs/utf8cpp" }
 
 [dependencies.system]
 linux   = [ "GL" ]

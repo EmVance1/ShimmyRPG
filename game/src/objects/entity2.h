@@ -4,7 +4,7 @@
 #include <navmesh/lib.h>
 #include <unordered_set>
 #include "objects/inventory.h"
-#include "game/simulate.h"
+#include "game/realtime.h"
 #include "stats.h"
 
 

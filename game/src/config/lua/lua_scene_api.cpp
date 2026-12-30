@@ -67,10 +67,12 @@ void init_scene_api(lua_State* L) {
     lua_settable(L, -3);
 
     lua_newtable(L);
-    lua_pushinteger(L, (int)Game::Mode::Simulation);
-    lua_setfield(L, -2, "NORMAL");
+    lua_pushinteger(L, (int)Game::Mode::Realtime);
+    lua_setfield(L, -2, "REALTIME");
     lua_pushinteger(L, (int)Game::Mode::Cinematic);
     lua_setfield(L, -2, "CINEMATIC");
+    lua_pushinteger(L, (int)Game::Mode::TurnBased);
+    lua_setfield(L, -2, "TURN_BASED");
     lua_setfield(L, -2, "mode");
 
     create_action_table(L);
@@ -204,7 +206,7 @@ static int l_yield_combat(lua_State* L) {
 }
 */
 
-#ifdef SHMY_DEBUG
+#if SHMY_DEBUG
 static int l_yield_dialogue(lua_State* L) {
     const auto modpath = lua_tostring(L, 1);
     try {

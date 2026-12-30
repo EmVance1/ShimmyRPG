@@ -1,17 +1,18 @@
 #include "pch.h"
-#include "simulate.h"
+#include "realtime.h"
 #include "world/game.h"
 #include "world/scene.h"
 
 
 namespace shmy::sim {
 
-Entity& Simulation::entity(uint32_t handle) {
+Entity& TurnBased::entity(uint32_t handle) {
     return p_game->entity(handle);
 }
 
 
-void Simulation::set_path_action(const SetPathAction& action) {
+/*
+void TurnBased::set_path_action(const SetPathAction& action) {
     auto& entity = p_game->entity(action.entity);
     entity.get_tracker().set_target_position({ action.target.x, action.target.y });
     entity.get_tracker().start();
@@ -19,7 +20,7 @@ void Simulation::set_path_action(const SetPathAction& action) {
     // std::cout << "moving " << entity.id() << "\n";
 }
 
-void Simulation::move_to_action(const MoveToAction& action) {
+void TurnBased::move_to_action(const MoveToAction& action) {
     auto& scene = p_game->active_scene();
     auto& entity = p_game->entity(action.entity);
     const auto& target = p_game->entity(action.target);
@@ -37,7 +38,7 @@ void Simulation::move_to_action(const MoveToAction& action) {
     entity.set_busy_until(Entity::BusyTarget::DestReached);
 }
 
-void Simulation::speak_action(const SpeakAction& action) {
+void TurnBased::speak_action(const SpeakAction& action) {
     auto& scene = p_game->active_scene();
     auto& entity = p_game->entity(action.entity);
     const auto& target = p_game->entity(action.target);
@@ -54,7 +55,7 @@ void Simulation::speak_action(const SpeakAction& action) {
     p_game->set_mode(Game::Mode::Cinematic);
 }
 
-void Simulation::examine_action(const ExamineAction& action) {
+void TurnBased::examine_action(const ExamineAction& action) {
     auto& scene = p_game->active_scene();
     auto& entity = p_game->entity(action.entity);
     const auto& target = p_game->entity(action.target);
@@ -71,7 +72,7 @@ void Simulation::examine_action(const ExamineAction& action) {
     p_game->set_mode(Game::Mode::Cinematic);
 }
 
-void Simulation::use_portal_action(const UsePortalAction& action) {
+void TurnBased::use_portal_action(const UsePortalAction& action) {
     auto& scene = p_game->active_scene();
     auto& entity = p_game->entity(action.entity);
     const auto entity_pos = entity.get_world_position(scene.screen_to_world);
@@ -86,9 +87,10 @@ void Simulation::use_portal_action(const UsePortalAction& action) {
     entity.set_busy_until(Entity::BusyTarget::SceneChange);
     // std::cout << "transporting " << entity.id() << "\n";
 }
+*/
 
 
-void Simulation::init(Game* game) {
+void TurnBased::init(Game* game) {
     p_game = game;
 
     root = gui::Panel::create(
@@ -124,12 +126,12 @@ void Simulation::init(Game* game) {
     ctx_menu->set_visible(false);
 }
 
-void Simulation::show() {
+void TurnBased::show() {
     root->set_enabled(true);
     root->set_visible(true);
 }
 
-void Simulation::hide() {
+void TurnBased::hide() {
     root->set_enabled(false);
     root->set_visible(false);
     tooltip->set_enabled(false);
@@ -139,7 +141,7 @@ void Simulation::hide() {
 }
 
 
-void Simulation::handle_input(const sf::Event& event) {
+void TurnBased::handle_input(const sf::Event& event) {
     auto& scene = p_game->active_scene();
 
     if (auto mbp = event.getIf<sf::Event::MouseButtonPressed>()) {
@@ -168,11 +170,11 @@ void Simulation::handle_input(const sf::Event& event) {
     }
 }
 
-void Simulation::handle_event(const shmy::Event& event) {
+void TurnBased::handle_event(const shmy::Event& event) {
     (void)event;
 }
 
-void Simulation::signal_action(const Event& event) {
+void TurnBased::signal_action(const Event& event) {
     std::visit([&](auto&& v) {
         using T = std::decay_t<decltype(v)>;
 
@@ -189,6 +191,7 @@ void Simulation::signal_action(const Event& event) {
                 b->set_border({2, 2});
                 const auto P = p_game->player_id();
                 const auto E = v.entity;
+                /*
                 switch (action) {
                 case Entity::Action::MoveTo:
                     b->set_label("Move To");
@@ -205,6 +208,7 @@ void Simulation::signal_action(const Event& event) {
                 default:
                     break;
                 }
+                */
             }
             ctx_menu->set_position(gui::Position{ gui::lo::left(v.clickpos.x), gui::lo::top(v.clickpos.y) });
             ctx_menu->set_enabled(true);
@@ -214,7 +218,7 @@ void Simulation::signal_action(const Event& event) {
             ctx_menu->set_enabled(false);
             ctx_menu->set_visible(false);
 
-        } else if constexpr (std::is_same_v<T, SetPathAction>) {
+        } /* else if constexpr (std::is_same_v<T, SetPathAction>) {
             set_path_action(v);
         } else if constexpr (std::is_same_v<T, MoveToAction>) {
             move_to_action(v);
@@ -224,12 +228,12 @@ void Simulation::signal_action(const Event& event) {
             examine_action(v);
         } else if constexpr (std::is_same_v<T, UsePortalAction>) {
             use_portal_action(v);
-        }
+        } */
     }, event);
 }
 
 
-void Simulation::update() {
+void TurnBased::update() {
     auto& scene = p_game->active_scene();
 
     for (const auto E : scene.entities) {

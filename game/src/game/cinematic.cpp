@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "simulate.h"
+#include "realtime.h"
 #include "cinematic.h"
 #include "util/env.h"
 #include "util/fs.h"
@@ -170,7 +170,7 @@ repeat:
             choice_gui->set_enabled(false);
             choice_gui->set_visible(false);
             if (!manual_exit) {
-                p_game->set_mode(Game::Mode::Simulation);
+                p_game->set_mode(Game::Mode::Realtime);
             }
             root->set_enabled(false);
             root->set_visible(false);

@@ -18,7 +18,7 @@ opt-linktime = false
 [dependencies]
 SFUtil = { src="../../sfutil" }
 SFML   = { vcpkg="sfml", targets=[ "sfml-graphics", "sfml-window", "sfml-system" ] }
-luajit = { vcpkg="luajit", targets=[ "luajit" ] }
+luajit = { vcpkg="luajit" }
 rapidjson   = { vcpkg="rapidjson" }
 utfcpp      = { vcpkg="utfcpp" }
 thread_pool = { headers="../libs/thread_pool/include" }

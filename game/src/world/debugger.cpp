@@ -42,7 +42,7 @@ void Debugger::handle_command() {
     }
 }
 
-void Debugger::init(Scene* scene) {
+void Debugger::impl_init(Scene* scene) {
     m_colliders.clear();
     m_boundaries.clear();
     m_outlines.clear();
@@ -119,7 +119,7 @@ void Debugger::init(Scene* scene) {
 }
 
 
-void Debugger::handle_input(const sf::Event& event) {
+void Debugger::impl_handle_input(const sf::Event& event) {
     ImGui::SFML::ProcessEvent(*(p_game->render_ctx.window), event);
 
     if (const auto mmv = event.getIf<sf::Event::MouseMoved>()) {
@@ -147,7 +147,7 @@ void Debugger::handle_input(const sf::Event& event) {
     }
 }
 
-void Debugger::update() {
+void Debugger::impl_update() {
     ImGui::SFML::Update(*(p_game->render_ctx.window), sf::seconds(shmy::core::Time::deltatime()));
 
     for (const auto& E : p_scene->entities) {
@@ -207,17 +207,17 @@ void Debugger::update() {
     }
 }
 
-void Debugger::render_map(sf::RenderTarget& target) const {
+void Debugger::impl_render_map(sf::RenderTarget& target) const {
     auto states = sf::RenderStates();
     states.transform = p_scene->world_to_screen;
     target.draw(m_pathfinder.data(), m_pathfinder.size(), sf::PrimitiveType::Triangles, states);
     // if (p_scene->get_player().get_tracker().is_moving() || p_scene->gamemode == Game::Mode::Combat) {
-    if (p_game->gamemode == Game::Mode::Simulation) {
+    if (p_game->gamemode == Game::Mode::Realtime) {
         target.draw(m_motionguide_line, p_scene->world_to_screen);
     }
 }
 
-void Debugger::render(sf::RenderTarget& target) const {
+void Debugger::impl_render(sf::RenderTarget& target) const {
     for (const auto& t : m_triggers) {
         target.draw(t, p_scene->world_to_screen);
     }

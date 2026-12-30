@@ -17,7 +17,7 @@
 -DVANGO_PKG_VERSION_MINOR=1
 -DVANGO_PKG_VERSION_PATCH=0
 -I../libs/miniaudio
--I../vcpkg_installed/x64-linux-dynamic/include/
+-I../vcpkg_installed/x64-linux/include/
 -Isrc
 -Iinclude
--I/home/em/src/rust/vango/vango-linux/testframework
+-I/home/emvance/src/rust/vango/vango-linux/testframework
